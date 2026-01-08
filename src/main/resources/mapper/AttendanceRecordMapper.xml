@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lcj.exportpool.mapper.AttendanceRecordMapper">
+
+    <select id="countByTimeRange" resultType="long">
+        SELECT COUNT(1)
+        FROM attendance_record
+        WHERE punch_time <![CDATA[>=]]> #{startTime}
+          AND punch_time <![CDATA[<=]]> #{endTime}
+    </select>
+
+    <select id="selectPageByTimeRange" resultType="com.lcj.exportpool.entity.AttendanceRecordEntity">
+        SELECT
+            id, user_id, user_no, user_name,
+            device_id, campus_id, building_id,
+            direction, punch_time, result
+        FROM attendance_record
+        WHERE punch_time <![CDATA[>=]]> #{startTime}
+          AND punch_time <![CDATA[<=]]> #{endTime}
+        ORDER BY id
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+</mapper>

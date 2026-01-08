@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lcj.exportpool.mapper.ExportTaskMapper">
+
+    <insert id="insert" parameterType="com.lcj.exportpool.entity.ExportTaskEntity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO export_task(
+            biz_type, status, page_size,
+            total_rows, total_pages,
+            done_pages, last_done_page,
+            start_time, end_time,
+            tmp_dir, output_path
+        ) VALUES (
+                     #{bizType}, #{status}, #{pageSize},
+                     #{totalRows}, #{totalPages},
+                     #{donePages}, #{lastDonePage},
+                     #{startTime}, #{endTime},
+                     #{tmpDir}, #{outputPath}
+                 )
+    </insert>
+
+    <select id="selectById" resultType="com.lcj.exportpool.entity.ExportTaskEntity">
+        SELECT
+            id, biz_type, status, page_size,
+            total_rows, total_pages,
+            done_pages, last_done_page,
+            start_time, end_time,
+            tmp_dir, output_path,
+            created_at, updated_at
+        FROM export_task
+        WHERE id = #{id}
+    </select>
+
+    <update id="updateProgress">
+        UPDATE export_task
+        SET done_pages = GREATEST(done_pages, #{donePages}),
+            last_done_page = GREATEST(last_done_page, #{lastDonePage}),
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+
+    <update id="updateStatus">
+        UPDATE export_task
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateCompleted">
+        UPDATE export_task
+        SET status = #{status},
+            output_path = #{outputPath},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+
+</mapper>

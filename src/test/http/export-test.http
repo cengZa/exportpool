@@ -1,0 +1,63 @@
+﻿### 1. 启动一个导出任务
+POST http://localhost:8080/api/export/start
+Content-Type: application/json
+
+{
+  "startTime": "2025-03-01T00:00:00",
+  "endTime": "2025-03-31T23:59:59",
+  "pageSize": 1000,
+  "tmpDir": "tmp-export-idea"
+}
+
+###
+
+@taskId = 6
+
+### 2. 查询进度（启动任务后把 taskId 替换进去）
+GET http://localhost:8080/api/export/{{taskId}}/progress
+
+###
+
+### 3. 暂停
+POST http://localhost:8080/api/export/{{taskId}}/pause
+
+###
+
+### 4. 恢复
+POST http://localhost:8080/api/export/{{taskId}}/resume
+
+###
+
+### 5. 下载最终文件
+GET http://localhost:8080/api/export/{{taskId}}/download
+
+###
+
+### 全接口测试（启动 -> 查询进度 -> 暂停 -> 恢复 -> 下载）
+POST http://localhost:8080/api/export/start
+Content-Type: application/json
+
+{
+  "startTime": "2025-03-01T00:00:00",
+  "endTime": "2025-03-31T23:59:59",
+  "pageSize": 1000,
+  "tmpDir": "tmp-export-idea"
+}
+
+> {% client.global.set("taskId", response.body.taskId ?? response.body.id ?? response.body.data?.taskId); %}
+
+###
+
+GET http://localhost:8080/api/export/{{taskId}}/progress
+
+###
+
+POST http://localhost:8080/api/export/{{taskId}}/pause
+
+###
+
+POST http://localhost:8080/api/export/{{taskId}}/resume
+
+###
+
+GET http://localhost:8080/api/export/{{taskId}}/download
